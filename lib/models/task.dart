@@ -1,4 +1,3 @@
-
 class Task {
   Task(this.title, {this.done = false});
 

@@ -1,7 +1,7 @@
-
 import 'package:flutter/material.dart';
 import '../models/task.dart';
 import 'add_screen.dart';
+import 'detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -11,16 +11,12 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final List<Task> _tasks = [
-    Task('Read T4 notes'),
-  ];
+  final List<Task> _tasks = [Task('Read T4 notes')];
 
   Future<void> _openAdd() async {
     final task = await Navigator.push<Task>(
       context,
-      MaterialPageRoute<Task>(
-        builder: (_) => const AddScreen(),
-      ),
+      MaterialPageRoute<Task>(builder: (_) => const AddScreen()),
     );
 
     if (!mounted || task == null) {
@@ -32,18 +28,32 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  Future<void> _openDetail(Task t) async {
+    final done = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute<bool>(builder: (_) => DetailScreen(task: t)),
+    );
+
+    if (!mounted || done != true) {
+      return;
+    }
+
+    setState(() {
+      t.done = true;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Lab L4 · 67100263'),
-      ),
+      appBar: AppBar(title: const Text('Lab L4 · 67100263')),
       body: ListView(
         children: [
           for (final t in _tasks)
             ListTile(
               title: Text(t.title),
               subtitle: Text(t.status),
+              onTap: () => _openDetail(t),
             ),
         ],
       ),

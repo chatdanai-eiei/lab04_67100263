@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import '../models/task.dart';
 
@@ -8,9 +7,7 @@ class AddScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Add · 67100263'),
-      ),
+      appBar: AppBar(title: const Text('Add · 67100263')),
       body: TextField(
         textInputAction: TextInputAction.done,
         onSubmitted: (text) {
